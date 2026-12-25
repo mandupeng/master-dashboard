@@ -376,7 +376,7 @@ export function DailyView({
                     항목 수정
                   </Text>
                   <Stack spacing={2.5}>
-                    <Grid templateColumns="120px 1fr" gap={2}>
+                    <Grid templateColumns={{ base: '1fr', sm: '120px minmax(0, 1fr)' }} gap={2}>
                       <Select value={editingDaily.icon} onChange={(e) => setEditingDaily({ ...editingDaily, icon: e.target.value })}>
                         {DAILY_ICONS.map((ic) => (
                           <option key={ic.id} value={ic.id}>{ic.label}</option>
@@ -410,7 +410,7 @@ export function DailyView({
                     새 일간 항목 추가
                   </Text>
                   <Stack spacing={2.5}>
-                    <Grid templateColumns="120px 1fr" gap={2}>
+                    <Grid templateColumns={{ base: '1fr', sm: '120px minmax(0, 1fr)' }} gap={2}>
                       <FormControl>
                         <FormLabel fontSize="11.5px" color="dash.muted" mb={1}>
                           아이콘

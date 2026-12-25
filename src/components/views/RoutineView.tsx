@@ -263,8 +263,8 @@ export function RoutineView({
                   placeholder="회차 추가 (예: 17회차 · 목 12:00)"
                   value={newTherapyTitle}
                   onChange={(e) => setNewTherapyTitle(e.target.value)}
-                  flex={1}
-                  minW="140px"
+                  flex={{ base: '1 1 100%', sm: '1 1 auto' }}
+                  minW={0}
                   size="sm"
                   h="38px"
                   required
@@ -273,11 +273,12 @@ export function RoutineView({
                   type="date"
                   value={newTherapyDue}
                   onChange={(e) => setNewTherapyDue(e.target.value)}
-                  w={{ base: 'full', sm: '146px' }}
+                  flex={{ base: '1 1 0', sm: '0 0 146px' }}
+                  minW={0}
                   size="sm"
                   h="38px"
                 />
-                <IconButton type="submit" aria-label="세션 추가" variant="dashOutline" h="38px" minW="38px" icon={<Plus size={15} />} />
+                <IconButton type="submit" aria-label="세션 추가" variant="dashOutline" h="38px" minW="38px" flexShrink={0} icon={<Plus size={15} />} />
               </Flex>
             </GridCard>
           </GoalAccordionCard>
@@ -375,8 +376,8 @@ export function RoutineView({
                     placeholder="사진 기록 일정 추가"
                     value={newPhotoTitle}
                     onChange={(e) => setNewPhotoTitle(e.target.value)}
-                    flex={1}
-                    minW="140px"
+                    flex={{ base: '1 1 100%', sm: '1 1 auto' }}
+                    minW={0}
                     size="sm"
                     h="38px"
                     required
@@ -385,11 +386,12 @@ export function RoutineView({
                     type="date"
                     value={newPhotoDue}
                     onChange={(e) => setNewPhotoDue(e.target.value)}
-                    w={{ base: 'full', sm: '146px' }}
+                    flex={{ base: '1 1 0', sm: '0 0 146px' }}
+                    minW={0}
                     size="sm"
                     h="38px"
                   />
-                  <IconButton type="submit" aria-label="사진 기록 추가" variant="dashOutline" h="38px" minW="38px" icon={<Plus size={15} />} />
+                  <IconButton type="submit" aria-label="사진 기록 추가" variant="dashOutline" h="38px" minW="38px" flexShrink={0} icon={<Plus size={15} />} />
                 </Flex>
               </GridCard>
             </Stack>

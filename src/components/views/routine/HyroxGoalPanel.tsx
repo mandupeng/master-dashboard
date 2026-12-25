@@ -132,8 +132,8 @@ export function HyroxGoalPanel({ state, todayStr, filter, onMutate }: HyroxGoalP
             placeholder="벤치마크 추가"
             value={newBenchTitle}
             onChange={(e) => setNewBenchTitle(e.target.value)}
-            flex={1}
-            minW="140px"
+            flex={{ base: '1 1 100%', sm: '1 1 auto' }}
+            minW={0}
             size="sm"
             h="38px"
             required
@@ -142,11 +142,12 @@ export function HyroxGoalPanel({ state, todayStr, filter, onMutate }: HyroxGoalP
             type="date"
             value={newBenchDue}
             onChange={(e) => setNewBenchDue(e.target.value)}
-            w={{ base: 'full', sm: '146px' }}
+            flex={{ base: '1 1 0', sm: '0 0 146px' }}
+            minW={0}
             size="sm"
             h="38px"
           />
-          <IconButton type="submit" aria-label="벤치마크 추가" variant="dashOutline" h="38px" minW="38px" icon={<Plus size={15} />} />
+          <IconButton type="submit" aria-label="벤치마크 추가" variant="dashOutline" h="38px" minW="38px" flexShrink={0} icon={<Plus size={15} />} />
         </Flex>
       </GridCard>
 
@@ -170,13 +171,13 @@ export function HyroxGoalPanel({ state, todayStr, filter, onMutate }: HyroxGoalP
             />
           }
         />
-        <Grid as="form" onSubmit={handleAddRecord} templateColumns="1fr 1fr" gap={2.5}>
-          <FormControl gridColumn="1 / -1">
+        <Grid as="form" onSubmit={handleAddRecord} templateColumns="repeat(2, minmax(0, 1fr))" gap={2.5}>
+          <FormControl gridColumn="1 / -1" minW={0}>
             <FormLabel fontSize="12px" color="dash.muted" mb={1}>날짜</FormLabel>
             <Input type="date" value={date} onChange={(e) => setDate(e.target.value)} />
           </FormControl>
           {H.fields.map((f) => (
-            <FormControl key={f.key}>
+            <FormControl key={f.key} minW={0}>
               <FormLabel fontSize="12px" color="dash.muted" mb={1}>{f.label}</FormLabel>
               <Input
                 placeholder={f.ph}
@@ -272,8 +273,8 @@ export function HyroxGoalPanel({ state, todayStr, filter, onMutate }: HyroxGoalP
           <ModalCloseButton />
           <ModalBody>
             {editingRecord && (
-              <Grid templateColumns="1fr 1fr" gap={2.5}>
-                <FormControl gridColumn="1 / -1">
+              <Grid templateColumns="repeat(2, minmax(0, 1fr))" gap={2.5}>
+                <FormControl gridColumn="1 / -1" minW={0}>
                   <FormLabel fontSize="12px" color="dash.muted">날짜</FormLabel>
                   <Input
                     type="date"
@@ -282,7 +283,7 @@ export function HyroxGoalPanel({ state, todayStr, filter, onMutate }: HyroxGoalP
                   />
                 </FormControl>
                 {H.fields.map((f) => (
-                  <FormControl key={f.key}>
+                  <FormControl key={f.key} minW={0}>
                     <FormLabel fontSize="12px" color="dash.muted">{f.label}</FormLabel>
                     <Input
                       placeholder={f.ph}

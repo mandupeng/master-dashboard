@@ -58,7 +58,7 @@ export function AppShell({
         zIndex={25}
       >
         <Box px={2.5} pb={3.5}>
-          <Text fontWeight="800" fontSize="15px" letterSpacing="-0.015em" color="dash.ink" noOfLines={1}>
+          <Text fontWeight="800" fontSize="15px" letterSpacing="-0.015em" color="dash.ink" lineHeight={1.3}>
             {meta.title}
           </Text>
           <Text fontSize="12px" color="dash.muted" fontWeight="500" mt={0.5}>
@@ -127,22 +127,33 @@ export function AppShell({
           top={0}
           zIndex={20}
           align="center"
-          gap={2}
-          px={{ base: 4, md: 7 }}
-          py={{ base: 3, md: 3.5 }}
+          gap={{ base: 1.5, md: 2 }}
+          px={{ base: 3.5, md: 7 }}
+          py={{ base: 2.5, md: 3.5 }}
           bg="dash.canvas"
           borderBottomWidth="1px"
           borderColor="dash.border"
           backdropFilter="blur(10px)"
         >
-          <Heading as="h1" fontSize="17px" flex={1} minW={0} noOfLines={1}>
-            {currentTab.label}
+          <Heading
+            as="h1"
+            fontSize={{ base: '16px', md: '17px' }}
+            flex={1}
+            minW={0}
+            whiteSpace="nowrap"
+          >
+            <Text as="span" display={{ base: 'inline', md: 'none' }}>
+              {currentTab.shortLabel}
+            </Text>
+            <Text as="span" display={{ base: 'none', md: 'inline' }}>
+              {currentTab.label}
+            </Text>
           </Heading>
 
           <Tooltip label={syncLabel}>
             <Box
-              w="8px"
-              h="8px"
+              w="7px"
+              h="7px"
               borderRadius="full"
               bg={syncColor}
               display={{ base: 'block', md: 'none' }}
@@ -150,10 +161,15 @@ export function AppShell({
             />
           </Tooltip>
 
-          <StatusChip tone="accent">{ddayText}</StatusChip>
-          <StatusChip>{overallPct}%</StatusChip>
+          <StatusChip tone="accent" px={{ base: 2, md: 2.5 }} fontSize={{ base: '11.5px', md: '12px' }}>
+            {ddayText}
+          </StatusChip>
+          <StatusChip px={{ base: 2, md: 2.5 }} fontSize={{ base: '11.5px', md: '12px' }}>
+            {overallPct}%
+          </StatusChip>
 
           <Button
+            display={{ base: 'none', sm: 'inline-flex' }}
             variant="dashOutline"
             size="sm"
             h="36px"
@@ -170,6 +186,7 @@ export function AppShell({
           </Button>
 
           <Button
+            display={{ base: 'none', sm: 'inline-flex' }}
             variant="dashOutline"
             size="sm"
             h="36px"
@@ -188,8 +205,8 @@ export function AppShell({
           <IconButton
             variant="dashOutline"
             size="sm"
-            h="36px"
-            minW="36px"
+            h={{ base: '34px', md: '36px' }}
+            minW={{ base: '34px', md: '36px' }}
             onClick={onToggleTheme}
             aria-label="테마 전환"
             icon={theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}

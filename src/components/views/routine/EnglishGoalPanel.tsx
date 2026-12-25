@@ -260,8 +260,8 @@ export function EnglishGoalPanel({ state, todayStr, filter, onMutate }: EnglishG
             weekRows.map(({ n, r, ws, we, ph }, idx) => (
               <Grid
                 key={n}
-                templateColumns="44px 1fr auto auto"
-                gap={2}
+                templateColumns="38px minmax(0, 1fr) auto auto"
+                gap={{ base: 1.5, sm: 2 }}
                 alignItems="center"
                 py={2}
                 px={n === wnow ? 2 : 0.5}
@@ -271,15 +271,15 @@ export function EnglishGoalPanel({ state, todayStr, filter, onMutate }: EnglishG
                 borderColor="dash.border"
               >
                 <Text fontWeight="800" fontSize="13px">W{n}</Text>
-                <Text fontSize="12.5px" color="dash.muted">
+                <Text fontSize="12px" color="dash.muted" minW={0}>
                   {formatMmDd(ws)}~{formatMmDd(we)} · {ph.label}
                 </Text>
                 <IconButton
                   aria-label={`W${n} 녹음`}
                   title="주간 녹음"
                   size="sm"
-                  w="34px"
-                  h="34px"
+                  w="32px"
+                  h="32px"
                   borderRadius="8px"
                   borderWidth="1.8px"
                   borderColor={r.rec ? 'dash.ok' : 'dash.muted'}
@@ -297,9 +297,9 @@ export function EnglishGoalPanel({ state, todayStr, filter, onMutate }: EnglishG
                       <Button
                         key={val}
                         size="sm"
-                        w="34px"
-                        minW="34px"
-                        h="34px"
+                        w="32px"
+                        minW="32px"
+                        h="32px"
                         p={0}
                         borderRadius="8px"
                         fontWeight="800"
@@ -398,7 +398,7 @@ export function EnglishGoalPanel({ state, todayStr, filter, onMutate }: EnglishG
               {editingPhase ? (
                 <Stack p={3} borderRadius="12px" bg="dash.canvas" borderWidth="1px" borderColor="dash.accent" spacing={2}>
                   <Text fontSize="13px" fontWeight="700">단계 수정</Text>
-                  <Grid templateColumns="1fr 1fr" gap={2}>
+                  <Grid templateColumns={{ base: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }} gap={2}>
                     <Input value={editingPhase.label} onChange={(e) => setEditingPhase({ ...editingPhase, label: e.target.value })} placeholder="구간 (예: 1~2월)" />
                     <Input type="date" value={editingPhase.until} onChange={(e) => setEditingPhase({ ...editingPhase, until: e.target.value })} />
                   </Grid>
@@ -423,7 +423,7 @@ export function EnglishGoalPanel({ state, todayStr, filter, onMutate }: EnglishG
               ) : (
                 <Stack p={3} borderRadius="12px" bg="dash.canvas" borderWidth="1px" borderColor="dash.border" spacing={2}>
                   <Text fontSize="13px" fontWeight="700">새 단계 추가</Text>
-                  <Grid templateColumns="1fr 1fr" gap={2}>
+                  <Grid templateColumns={{ base: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }} gap={2}>
                     <Input value={newPhLabel} onChange={(e) => setNewPhLabel(e.target.value)} placeholder="구간 (예: 8~9월)" />
                     <Input type="date" value={newPhUntil} onChange={(e) => setNewPhUntil(e.target.value)} />
                   </Grid>

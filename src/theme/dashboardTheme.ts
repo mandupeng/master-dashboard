@@ -60,6 +60,14 @@ export const dashboardTheme = extendTheme({
       '*, *::before, *::after': {
         boxSizing: 'border-box',
       },
+      'input[type="date"]': {
+        minWidth: 0,
+        maxWidth: '100%',
+        width: '100%',
+      },
+      'form, fieldset': {
+        minWidth: 0,
+      },
     },
   },
   components: {
@@ -110,6 +118,9 @@ export const dashboardTheme = extendTheme({
             borderColor: 'dash.border',
             borderRadius: '10px',
             minH: '42px',
+            minW: 0,
+            w: '100%',
+            maxW: '100%',
             fontSize: '14.5px',
             _hover: { borderColor: 'dash.borderStrong' },
             _focusVisible: {
@@ -129,6 +140,9 @@ export const dashboardTheme = extendTheme({
             borderColor: 'dash.border',
             borderRadius: '10px',
             minH: '42px',
+            minW: 0,
+            w: '100%',
+            maxW: '100%',
             fontSize: '14.5px',
             _hover: { borderColor: 'dash.borderStrong' },
             _focusVisible: {

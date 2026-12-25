@@ -205,22 +205,22 @@ export function SettingsView({
               <FormLabel fontSize="12px" color="dash.muted">대시보드 제목</FormLabel>
               <Input value={title} onChange={(e) => setTitle(e.target.value)} />
             </FormControl>
-            <Grid templateColumns="1fr 1fr" gap={2.5}>
-              <FormControl isRequired>
+            <Grid templateColumns={{ base: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }} gap={2.5}>
+              <FormControl isRequired minW={0}>
                 <FormLabel fontSize="12px" color="dash.muted">시작일</FormLabel>
                 <Input type="date" value={start} onChange={(e) => setStart(e.target.value)} />
               </FormControl>
-              <FormControl isRequired>
+              <FormControl isRequired minW={0}>
                 <FormLabel fontSize="12px" color="dash.muted">종료일 (D-Day)</FormLabel>
                 <Input type="date" value={end} onChange={(e) => setEnd(e.target.value)} />
               </FormControl>
             </Grid>
-            <Grid templateColumns="1fr 1fr" gap={2.5}>
-              <FormControl isRequired>
+            <Grid templateColumns="repeat(2, minmax(0, 1fr))" gap={2.5}>
+              <FormControl isRequired minW={0}>
                 <FormLabel fontSize="12px" color="dash.muted">총 주차 (주)</FormLabel>
                 <Input type="number" min={1} max={260} value={weeks} onChange={(e) => setWeeks(e.target.value)} />
               </FormControl>
-              <FormControl>
+              <FormControl minW={0}>
                 <FormLabel fontSize="12px" color="dash.muted">주간 지출 한도 (원)</FormLabel>
                 <Input type="number" min={0} step={10000} value={weeklyLimit} onChange={(e) => setWeeklyLimit(e.target.value)} />
               </FormControl>
@@ -253,7 +253,7 @@ export function SettingsView({
                 onChange={(e) => setCurrentPin(e.target.value)}
                 required
               />
-              <Grid templateColumns="1fr 1fr" gap={2}>
+              <Grid templateColumns={{ base: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }} gap={2}>
                 <Input
                   type="password"
                   inputMode="numeric"

@@ -293,8 +293,8 @@ function TrunkBlock({
               placeholder="세부 태스크 추가"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              flex={1}
-              minW="150px"
+              flex={{ base: '1 1 100%', sm: '1 1 auto' }}
+              minW={0}
               size="sm"
               h="38px"
               required
@@ -303,7 +303,8 @@ function TrunkBlock({
               type="date"
               value={due}
               onChange={(e) => setDue(e.target.value)}
-              w={{ base: 'full', sm: '146px' }}
+              flex={{ base: '1 1 0', sm: '0 0 146px' }}
+              minW={0}
               size="sm"
               h="38px"
               aria-label="마감일"
@@ -314,6 +315,7 @@ function TrunkBlock({
               variant="dashOutline"
               h="38px"
               minW="38px"
+              flexShrink={0}
               icon={<Plus size={15} />}
             />
           </Flex>

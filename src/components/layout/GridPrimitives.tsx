@@ -75,6 +75,7 @@ export function GridCard({ children, subtle = false, ...rest }: BoxProps & { sub
       p={{ base: 4, md: 4.5 }}
       boxShadow={subtle ? 'none' : 'dash.card'}
       minW={0}
+      overflow="hidden"
       {...rest}
     >
       {children}

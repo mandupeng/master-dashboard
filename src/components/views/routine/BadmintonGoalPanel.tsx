@@ -146,8 +146,8 @@ export function BadmintonGoalPanel({ state, todayStr, filter, onMutate }: Badmin
             placeholder="마일스톤 추가"
             value={newMilTitle}
             onChange={(e) => setNewMilTitle(e.target.value)}
-            flex={1}
-            minW="140px"
+            flex={{ base: '1 1 100%', sm: '1 1 auto' }}
+            minW={0}
             size="sm"
             h="38px"
             required
@@ -156,11 +156,12 @@ export function BadmintonGoalPanel({ state, todayStr, filter, onMutate }: Badmin
             type="date"
             value={newMilDue}
             onChange={(e) => setNewMilDue(e.target.value)}
-            w={{ base: 'full', sm: '146px' }}
+            flex={{ base: '1 1 0', sm: '0 0 146px' }}
+            minW={0}
             size="sm"
             h="38px"
           />
-          <IconButton type="submit" aria-label="마일스톤 추가" variant="dashOutline" h="38px" minW="38px" icon={<Plus size={15} />} />
+          <IconButton type="submit" aria-label="마일스톤 추가" variant="dashOutline" h="38px" minW="38px" flexShrink={0} icon={<Plus size={15} />} />
         </Flex>
       </GridCard>
 
@@ -214,12 +215,12 @@ export function BadmintonGoalPanel({ state, todayStr, filter, onMutate }: Badmin
       {/* Error Notes */}
       <GridCard subtle>
         <GridSectionHeader title="오답노트" subtitle="실점 원인 1개" mb={2.5} />
-        <Grid as="form" onSubmit={handleAddNote} templateColumns="1fr 1fr" gap={2}>
-          <FormControl>
+        <Grid as="form" onSubmit={handleAddNote} templateColumns={{ base: '1fr', sm: 'repeat(2, minmax(0, 1fr))' }} gap={2}>
+          <FormControl minW={0}>
             <FormLabel fontSize="12px" color="dash.muted" mb={1}>날짜</FormLabel>
             <Input type="date" value={noteDate} onChange={(e) => setNoteDate(e.target.value)} />
           </FormControl>
-          <FormControl>
+          <FormControl minW={0}>
             <FormLabel fontSize="12px" color="dash.muted" mb={1}>실점 원인</FormLabel>
             <Select value={noteCause || B.causes[0] || ''} onChange={(e) => setNoteCause(e.target.value)}>
               {B.causes.map((c) => (
