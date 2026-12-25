@@ -10,8 +10,8 @@ coverage/
 *.map
 *.d.ts
 *.tsbuildinfo
-tests/
-src/
+/tests/
+/src/
 tsconfig.json
 vite.config.ts
 README.md
